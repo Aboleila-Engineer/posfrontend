@@ -1,27 +1,50 @@
-# Posfrontend
+# POS Frontend
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 14.2.13.
+Angular client for a point-of-sale system: browse the product catalog, build an order by search or barcode scan, save it, and review every saved order with its items and total.
 
-## Development server
+Built with **Angular 14** and **TypeScript**, talking to a Spring Boot REST API.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Tech stack
 
-## Code scaffolding
+- Angular 14, TypeScript 4.7
+- RxJS, Angular Router, Angular Forms
+- Angular HttpClient against the POS backend
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Pages
 
-## Build
+- **Products** — the full catalog, searchable, with price and image
+- **New Order** — search or scan a barcode, add items to the cart, see the running total, save the order
+- **Orders** — every saved order on the left; pick one and its line items, quantities and total appear on the right
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Project structure
 
-## Running unit tests
+```
+src/app/
+  models/            product.ts, order.ts - the data types
+  services/          api.service.ts - every HTTP call to the backend
+  products/          product catalog page
+  new-order/         cart and save-order page
+  orders/            saved orders with their items
+  app.component      shell and navigation bar
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Run locally
 
-## Running end-to-end tests
+Requirements: Node.js 16+, and the backend running on `http://localhost:8080`.
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+```bash
+npm install
+ng serve
+```
 
-## Further help
+Open `http://localhost:4200`.
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+The API base URL is set in `src/app/services/api.service.ts`; change it there if your backend runs on another port.
+
+## Backend
+
+https://github.com/Aboleila-Engineer/pos
+
+## Author
+
+Saad Fakry Saad Ahmed — [GitHub](https://github.com/Aboleila-Engineer)
