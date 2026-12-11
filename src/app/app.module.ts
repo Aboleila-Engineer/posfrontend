@@ -6,18 +6,29 @@ import { AppComponent } from './app.component';
 import { HttpClientModule } from '@angular/common/http';
 import { ProductsComponent } from './products/products.component';
 import { FormsModule } from '@angular/forms';
+import { OrdersComponent } from './orders/orders.component';
+import { CommonModule } from '@angular/common';
+import { NewOrderComponent } from './new-order/new-order.component';
+
+
+
+
 
 
 @NgModule({
   declarations: [
     AppComponent,
-    ProductsComponent
+    ProductsComponent,
+    OrdersComponent,
+    NewOrderComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     HttpClientModule,
-    FormsModule
+    FormsModule,
+    CommonModule
+
   ],
   providers: [],
   bootstrap: [AppComponent]
